@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Training Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --main-pink: #ff4d94; --light-pink: #fff0f5; }
+        body { font-family: 'Pyidaungsu', sans-serif; background: var(--light-pink); margin: 0; padding: 15px; }
+        header { text-align: center; margin-bottom: 20px; background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        h2 { color: var(--main-pink); margin: 0; font-size: 20px; }
+
+        /* ခလုတ်များ Grid */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .card { 
+            background: white; border-radius: 12px; padding: 20px 10px; text-align: center;
+            border: 1px solid #ffc2d1; cursor: pointer; transition: 0.2s;
+        }
+        .card:active { transform: scale(0.95); background: #fff9fb; }
+        .card i { font-size: 25px; color: var(--main-pink); margin-bottom: 8px; }
+        .card p { margin: 0; font-weight: bold; font-size: 13px; color: #333; }
+
+        /* အသေးစိတ်ကြည့်ရန် */
+        #detail-view { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: white; z-index: 1000; padding: 20px; box-sizing: border-box; overflow-y: auto;
+        }
+        .back-btn { background: #444; color: white; border: none; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; cursor: pointer; }
+        .detail-title { color: var(--main-pink); border-bottom: 2px solid var(--light-pink); padding-bottom: 10px; margin-bottom: 15px; }
+        .detail-content { font-size: 16px; line-height: 1.8; white-space: pre-wrap; }
+        .detail-img { width: 100%; border-radius: 10px; margin-top: 15px; display: block; }
+
+        .add-btn { position: fixed; bottom: 25px; right: 25px; background: var(--main-pink); color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🌸 လူသစ်လေးများအတွက် လမ်းညွှန် 🌸</h2>
+    <p style="font-size: 12px; color: #777;">လုပ်ငန်းခွင် လမ်းညွှန်ချက်များကို ဤနေရာတွင် လေ့လာပါ</p >
+</header>
+
+<div class="grid" id="menu-container"></div>
+
+<div id="detail-view">
+    <button class="back-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> နောက်သို့</button>
+    <h2 id="view-title" class="detail-title"></h2>
+    <div id="view-body" class="detail-content"></div>
+    <div id="image-area"></div>
+</div>
+
+<div class="add-btn">+</div>
+
+<script>
+    // မင်းစိတ်ကြိုက် စာနဲ့ ပုံ Link တွေကို ဒီအောက်မှာ ထည့်ရုံပါပဲ
+    const topics = [
+        { title: "စာရင်းတွက်နည်း", icon: "fa-calculator", content: "ဒီနေရာမှာ မင်းရေးချင်တဲ့ စာတွေကို ရိုက်ထည့်ပါ...", img: "" },
+        { title: "Replyဖြေနည်း", icon: "fa-reply", content: "", img: "" },
+        { title: "အမ်းငွေ တွက်နည်း", icon: "fa-money-bill-1", content: "", img: "" },
+        { id: 4, title: "ယွမ်ကြိုဝယ်တွက်နည်း", icon: "fa-coins", content: "", img: "" },
+        { id: 5, title: "ငွေစာရင်းမှတ်နည်း", icon: "fa-file-lines", content: "", img: "" },
+        { id: 6, title: "အမ်းငွေအမ်းနည်း", icon: "fa-hand-holding-dollar", content: "", img: "" },
+        { id: 7, title: "အာလီပေးငွေဝယ်နည်း", icon: "fa-wallet", content: "", img: "" },
+        { id: 8, title: "လမ်းကြောင်းကြည့်နည်း", icon: "fa-map-location-dot", content: "", img: "" },
+        { id: 9, title: "EMZစာရင်းတွက်နည်း", icon: "fa-receipt", content: "", img: "" }
+    ];
+
+    const container = document.getElementById('menu-container');
+
+    topics.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `<i class="fas ${item.icon}"></i><p>${item.title}</p >`;
+        div.onclick = () => showDetail(item);
+        container.appendChild(div);
+    });
+
+    function showDetail(item) {
+        document.getElementById('detail-view').style.display = 'block';
+        document.getElementById('view-title').innerText = item.title;
+        document.getElementById('view-body').innerText = item.content;
+        
+        const imgArea = document.getElementById('image-area');
+        // ပုံ Link ရှိမှ ပုံပြမယ်
+        imgArea.innerHTML = item.img ? `< img src="${item.img}" class="detail-img">` : '';
+    }
+
+    function closeDetail() {
+        document.getElementById('detail-view').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
